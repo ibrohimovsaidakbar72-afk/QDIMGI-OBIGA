@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qadimiy obidalar — 3D</title>
+<meta name="description" content="Giza ehromlari, Kolizey, Parfenon, Registon va Stounxenjni 3D da aylantirib ko‘ring, ichiga kirib yuring.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qadimiy obidalar — 3D">
+<meta property="og:description" content="Giza ehromlari, Kolizey, Parfenon, Registon va Stounxenjni 3D da aylantirib ko‘ring, ichiga kirib yuring.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+
+<canvas id="scene" aria-label="3D sahna"></canvas>
+
+<header class="top">
+  <div class="brand"><span class="logo">🏛️</span><div><b>Qadimiy obidalar</b><small>3D ko‘rgazma</small></div></div>
+  <span id="author" class="author hidden"></span>
+  <a id="contact" class="contact hidden" target="_blank" rel="noopener"></a>
+</header>
+
+<nav id="list" class="list" aria-label="Obidalar ro‘yxati"></nav>
+
+<aside id="info" class="info">
+  <button id="info-close" class="x" aria-label="Yopish">✕</button>
+  <figure id="i-photo" class="photo hidden">
+    <img id="i-img" alt="">
+    <figcaption id="i-credit"></figcaption>
+  </figure>
+  <p id="i-era" class="era"></p>
+  <h2 id="i-name"></h2>
+  <p id="i-place" class="place"></p>
+  <p id="i-text" class="text"></p>
+  <dl id="i-facts" class="facts"></dl>
+</aside>
+
+<div class="toolbar" role="toolbar" aria-label="Boshqaruv">
+  <button id="btn-walk" class="tb" title="Kuzatuvchi: ichkariga kirib yurish (V)">🚶 <span>Kuzatuvchi</span></button>
+  <button id="btn-rotate" class="tb on" title="Avto aylanish (Bo‘sh joy)">⟳ <span>Aylanish</span></button>
+  <button id="btn-night" class="tb" title="Kun / Tun (N)">🌙 <span>Tun</span></button>
+  <button id="btn-info" class="tb on" title="Ma’lumot (I)">ⓘ <span>Ma’lumot</span></button>
+  <button id="btn-full" class="tb" title="To‘liq ekran (F)">⛶ <span>To‘liq ekran</span></button>
+</div>
+<p class="hint">Sichqoncha: aylantirish · G‘ildirak: yaqinlashtirish · O‘ng tugma: siljitish · 1–5: obida tanlash · V: ichkariga kirib yurish</p>
+<p class="hint hint-walk">W A S D / strelkalar: yurish · Shift: yugurish · Bo‘sh joy: sakrash · Sichqoncha: qarash · V: chiqish</p>
+
+<div id="cross" class="cross" aria-hidden="true"></div>
+<p id="walk-tip" class="walk-tip hidden" role="status"></p>
+<div id="fade" class="fade" aria-hidden="true"></div>
+
+<div id="loader" class="loader"><div class="spin"></div><p>Yuklanmoqda…</p></div>
+<div id="error" class="error hidden"></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

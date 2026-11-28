@@ -1,0 +1,116 @@
+:root {
+  --bg: #0b0d16;
+  --panel: rgba(16, 19, 34, .72);
+  --line: rgba(255, 255, 255, .12);
+  --text: #eef0f8;
+  --muted: #a4abc4;
+  --gold: #e6b85c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+.hidden { display: none !important; }
+canvas#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; cursor: grab; }
+canvas#scene:active { cursor: grabbing; }
+
+.panel, .top, .list, .info, .toolbar {
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+
+/* sarlavha */
+.top { position: fixed; top: 14px; left: 14px; z-index: 5; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 16px; padding: 10px 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .logo { font-size: 1.6rem; }
+.brand b { display: block; letter-spacing: .02em; }
+.brand small { color: var(--muted); }
+
+/* Telegram orqali bog'lanish tugmasi */
+.top { display: flex; align-items: center; gap: 14px; }
+.contact { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 600; font-size: .9rem; color: #fff;
+  padding: 8px 14px; border-radius: 999px; background: linear-gradient(135deg, #2aabee, #229ed9); white-space: nowrap; }
+.contact:hover { filter: brightness(1.1); }
+.author { font-size: .9rem; color: var(--muted); white-space: nowrap; }
+.author b { color: var(--text); font-weight: 600; }
+@media (max-width: 860px) { .author { display: none; } }
+
+/* obidalar ro'yxati */
+.list { position: fixed; top: 84px; left: 14px; z-index: 5; width: 290px; max-height: calc(100vh - 170px); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.item { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; text-align: left; font: inherit; color: var(--text);
+  background: transparent; border: 1px solid transparent; border-radius: 12px; padding: 10px; cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s; }
+.item:hover { background: rgba(255, 255, 255, .07); transform: translateX(3px); }
+.item.active { background: rgba(230, 184, 92, .14); border-color: rgba(230, 184, 92, .6); }
+.item .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem;
+  background: rgba(255, 255, 255, .1); }
+.item.active .n { background: var(--gold); color: #1b1405; }
+.item b { display: block; font-weight: 600; }
+.item small { color: var(--muted); }
+
+/* ma'lumot paneli */
+.info { position: fixed; right: 14px; top: 14px; z-index: 5; width: min(380px, calc(100vw - 28px)); max-height: calc(100vh - 100px); overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 20px;
+  transition: opacity .3s, transform .3s; }
+.info.off { opacity: 0; transform: translateX(30px); pointer-events: none; }
+.info .x { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .1); color: var(--text); }
+.info .x:hover { background: rgba(255, 255, 255, .2); }
+.photo { margin: -22px -22px 16px; border-radius: 18px 18px 0 0; overflow: hidden; background: #000; }
+.photo img { display: block; width: 100%; height: 190px; object-fit: cover; }
+.photo figcaption { padding: 6px 14px; font-size: .72rem; color: var(--muted); background: rgba(0, 0, 0, .55); }
+.photo figcaption a { color: var(--gold); text-decoration: none; }
+.photo figcaption a:hover { text-decoration: underline; }
+.era { margin: 0 0 4px; color: var(--gold); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.info h2 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+.place { margin: 4px 0 14px; color: var(--muted); }
+.text { margin: 0 0 16px; line-height: 1.6; }
+.facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: .92rem; border-top: 1px solid var(--line); padding-top: 14px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; }
+
+/* boshqaruv */
+.toolbar { position: fixed; bottom: 44px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 8px; padding: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 999px; }
+.tb { font: inherit; font-size: .92rem; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 999px;
+  padding: 9px 16px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; transition: background .2s; }
+.tb:hover { background: rgba(255, 255, 255, .1); }
+.tb.on { background: rgba(230, 184, 92, .18); border-color: rgba(230, 184, 92, .55); }
+.hint { position: fixed; bottom: 14px; left: 0; right: 0; margin: 0; text-align: center; color: var(--muted); font-size: .8rem; z-index: 4;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .7); pointer-events: none; padding: 0 12px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* kuzatuvchi (birinchi shaxs) rejimi */
+.hint-walk, .cross { display: none; }
+.cross { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; z-index: 4;
+  background: rgba(255, 255, 255, .85); box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); pointer-events: none; }
+.walk-tip { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 6; max-width: min(640px, calc(100vw - 28px));
+  margin: 0; padding: 12px 18px; text-align: center; line-height: 1.5; border-radius: 14px; background: var(--panel);
+  border: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.fade { position: fixed; inset: 0; z-index: 15; background: #000; opacity: 0; pointer-events: none; transition: opacity .38s ease; }
+.fade.on { opacity: 1; }
+body.walking .list, body.walking .info, body.walking .top, body.walking #btn-rotate, body.walking #btn-info, body.walking .hint:not(.hint-walk) { display: none !important; }
+body.walking .hint-walk, body.walking .cross { display: block; }
+body.walking canvas#scene { cursor: none; }
+
+/* yuklanish va xato */
+.loader { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 14px;
+  background: radial-gradient(circle at center, #1a1f3a, #070810); transition: opacity .5s; }
+.loader.done { opacity: 0; pointer-events: none; }
+.spin { width: 46px; height: 46px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, .15); border-top-color: var(--gold); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error { position: fixed; inset: 0; z-index: 30; display: grid; place-content: center; text-align: center; padding: 24px; background: #0b0d16; line-height: 1.6; }
+
+/* mobil */
+@media (max-width: 860px) {
+  .top { top: 8px; left: 8px; padding: 8px 12px; }
+  .list { top: auto; bottom: 108px; left: 8px; right: 8px; width: auto; max-height: none; flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 8px; }
+  .item { min-width: 190px; }
+  .info { top: 64px; right: 8px; left: 8px; width: auto; max-height: 34vh; padding: 16px; }
+  .info h2 { font-size: 1.25rem; }
+  .toolbar { bottom: 52px; }
+  .tb span { display: none; }
+  .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: .01ms !important; } }

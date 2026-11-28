@@ -1,0 +1,10 @@
+{
+  "name": "qadimiy-obidalar-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Qadimiy obidalarni brauzerda 3D shaklida ko'rish (Three.js)",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

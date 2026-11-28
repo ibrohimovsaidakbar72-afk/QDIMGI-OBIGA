@@ -1,0 +1,90 @@
+{
+  "textures": {
+    "large_sandstone_blocks_01": {
+      "name": "Large Sandstone Blocks 01",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0",
+      "url": "https://polyhaven.com/a/large_sandstone_blocks_01"
+    },
+    "marble_01": {
+      "name": "Marble 01",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0",
+      "url": "https://polyhaven.com/a/marble_01"
+    },
+    "beige_wall_001": {
+      "name": "Beige Wall 001",
+      "authors": [
+        "Dimitrios Savva",
+        "Rico Cilliers"
+      ],
+      "license": "CC0",
+      "url": "https://polyhaven.com/a/beige_wall_001"
+    },
+    "aerial_sand": {
+      "name": "Aerial Sand",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0",
+      "url": "https://polyhaven.com/a/aerial_sand"
+    },
+    "grass_ground": {
+      "name": "Grass Ground",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0",
+      "url": "https://polyhaven.com/a/grass_ground"
+    },
+    "dry_ground_01": {
+      "name": "Dry Ground 01",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0",
+      "url": "https://polyhaven.com/a/dry_ground_01"
+    }
+  },
+  "photos": {
+    "giza": {
+      "title": "Great Sphinx of Giza (أبو الهول).jpg",
+      "author": "Petar Milošević",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_(%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84).jpg"
+    },
+    "colosseum": {
+      "title": "Colosseum in Rome, Italy - April 2007.jpg",
+      "author": "Diliff",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg"
+    },
+    "parthenon": {
+      "title": "Parthenon from west.jpg",
+      "author": "User:Mountain",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Parthenon_from_west.jpg"
+    },
+    "registan": {
+      "title": "Registan - Gusjer.jpg",
+      "author": "Gustavo Jeronimo from Aranjuez, Spain",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Registan_-_Gusjer.jpg"
+    },
+    "stonehenge": {
+      "title": "Stonehenge, Salisbury retouched.jpg",
+      "author": "Operarius",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Stonehenge,_Salisbury_retouched.jpg"
+    }
+  }
+}
